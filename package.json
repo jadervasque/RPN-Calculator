@@ -1,0 +1,66 @@
+{
+  "name": "rpn-calculator",
+  "productName": "RPN Calculator",
+  "version": "1.0.0",
+  "description": "Calculadora RPN moderna e minimalista",
+  "main": "main.js",
+  "author": "Jáder Vasque <jader.vasque@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/stack.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "build:x64": "electron-builder --win --x64 --dir",
+    "build:x86": "electron-builder --win --ia32 --dir",
+    "dist:exe": "electron-builder --win portable --x64",
+    "dist:exe:x86": "electron-builder --win portable --ia32",
+    "dist:nsis": "electron-builder --win nsis --x64 --ia32",
+    "dist:msi": "electron-builder --win msi --x64 --ia32",
+    "dist:all": "electron-builder --win portable nsis msi --x64 --ia32"
+  },
+  "build": {
+    "appId": "com.rpn.calculator",
+    "productName": "RPN Calculator",
+    "icon": "icon.ico",
+    "files": [
+      "**/*",
+      "!installer/**",
+      "!*.iss",
+      "!*.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "msi",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": ["pt_BR", "en_US"],
+      "language": "1046"
+    },
+    "msi": {
+      "oneClick": false
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable-${arch}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.1.2",
+    "electron-builder": "^24.13.3"
+  }
+}

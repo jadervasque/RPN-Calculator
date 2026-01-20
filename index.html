@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPN Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section class="display">
+        <div class="display-header">
+          <div class="display-label">Entrada</div>
+          <div class="display-actions">
+            <button class="ghost icon" id="toggle-on-top" title="Sempre no topo (Ctrl+T)">📌</button>
+            <button class="ghost icon" id="toggle-keypad" title="Mostrar/ocultar teclado">⌨</button>
+            <button class="ghost icon" id="show-about" title="Sobre">ℹ</button>
+          </div>
+        </div>
+        <div class="display-status" id="status">Pronto</div>
+        <div class="display-value" id="input-display">0</div>
+      </section>
+
+      <section class="content">
+        <div class="panel stack-panel">
+          <div class="panel-header">
+            <h2>Pilha</h2>
+            <button class="ghost" id="clear-stack">Limpar pilha</button>
+          </div>
+          <ul id="stack-list" class="panel-list"></ul>
+        </div>
+
+        <div class="panel history-panel">
+          <div class="panel-header">
+            <h2>Histórico</h2>
+            <button class="ghost" id="clear-history">Limpar histórico</button>
+          </div>
+          <ul id="history-list" class="panel-list"></ul>
+        </div>
+      </section>
+
+      <section class="keypad" id="keypad">
+        <div class="keypad-row">
+          <button data-action="clear-all" class="accent has-shortcut">
+            <span class="label">AC</span>
+            <span class="keycap">F + ⌫</span>
+          </button>
+          <button data-action="swap" class="has-shortcut">
+            <span class="label">x↔y</span>
+            <span class="keycap">W</span>
+          </button>
+          <button data-action="dup">dup</button>
+          <button data-action="drop">drop</button>
+        </div>
+        <div class="keypad-row">
+          <button data-action="sqrt" class="has-shortcut">
+            <span class="label">√</span>
+            <span class="keycap">R</span>
+          </button>
+          <button data-action="pow" class="has-shortcut">
+            <span class="label">x^y</span>
+            <span class="keycap">^</span>
+          </button>
+          <button data-action="percent" class="has-shortcut">
+            <span class="label">%</span>
+            <span class="keycap">%</span>
+          </button>
+          <button data-action="toggle-sign" class="has-shortcut">
+            <span class="label">+/-</span>
+            <span class="keycap">C</span>
+          </button>
+        </div>
+        <div class="keypad-row">
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button data-action="divide" class="has-shortcut">
+            <span class="label">÷</span>
+            <span class="keycap">/</span>
+          </button>
+        </div>
+        <div class="keypad-row">
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button data-action="multiply" class="has-shortcut">
+            <span class="label">×</span>
+            <span class="keycap">*</span>
+          </button>
+        </div>
+        <div class="keypad-row">
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button data-action="subtract" class="has-shortcut">
+            <span class="label">−</span>
+            <span class="keycap">-</span>
+          </button>
+        </div>
+        <div class="keypad-row">
+          <button data-value="0" class="wide">0</button>
+          <button data-action="decimal" class="has-shortcut">
+            <span class="label">,</span>
+            <span class="keycap">,</span>
+          </button>
+          <button data-action="add" class="has-shortcut">
+            <span class="label">+</span>
+            <span class="keycap">+</span>
+          </button>
+          <div class="keypad-spacer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Modal Sobre -->
+    <div id="about-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2>RPN Calculator</h2>
+        <p class="tagline">Simplicidade e eficiência. Everytime Free.</p>
+        <p class="version">Versão 1.0.0</p>
+        <div class="about-info">
+          <p><strong>Desenvolvido por</strong><br>Jáder Vasque</p>
+          <p><strong>Contato</strong><br>jader.vasque@gmail.com</p>
+          <p><strong>Código fonte</strong><br><a href="https://github.com/jadervasque/rpn-calculator" target="_blank">github.com/jadervasque/rpn-calculator</a></p>
+        </div>
+        <p class="license">MIT License © 2026</p>
+        <button class="modal-close" id="close-about">Fechar</button>
+      </div>
+    </div>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>
